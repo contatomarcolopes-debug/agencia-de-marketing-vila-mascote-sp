@@ -1,0 +1,53 @@
+---
+import Site from '../layouts/Site.astro';
+import Form from '../components/Form.astro';
+import {pages} from '../pages-data.js';
+import {services,docs,link,wa,instagram,phone} from '../data.js';
+import {articles} from '../articles.js';
+import {faq} from '../faq.js';
+export function getStaticPaths() {
+  return [
+    ...pages.map(item=>({params:{rota:item[0]},props:{type:'page',item}})),
+    ...services.map(item=>({params:{rota:'servicos/'+item[0]},props:{type:'service',item}})),
+    ...articles.map(item=>({params:{rota:'blog/'+item[0]},props:{type:'article',item}})),
+    ...[
+      ['servicos','Serviços de marketing local','Criação, estruturação e otimização do Perfil da Empresa no Google e visibilidade orgânica.'],
+      ['investimento','Investimento no projeto de 30 dias','Consulte o valor do ciclo inicial, as condições de pagamento e a manutenção opcional.'],
+      ['diagnostico-gratuito','Diagnóstico Gratuito de Visibilidade Local para Empresas','Agende um bate-papo gratuito de aproximadamente 40 minutos com Marcos Lopes.'],
+      ['blog','Blog de Marketing Local','Guias sobre Google Meu Negócio, SEO Local, Google Maps e visibilidade orgânica.'],
+      ['perguntas-frequentes','Perguntas frequentes','Respostas sobre preço, elegibilidade, manutenção e SEO Local.'],
+      ['contato','Contato com o Seu Progresso Local','Fale com Marcos Lopes por WhatsApp ou Instagram sobre a visibilidade da sua empresa.'],
+    ].map(item=>({params:{rota:item[0]},props:{type:item[0],item}})),
+  ];
+}
+const {type,item}=Astro.props;
+const [slug, heading, description] = type==='article' ? [item[0],item[2],item[3]] : item;
+const publicationDate = process.env.BLOG_PUBLICATION_DATE;
+const kind=type==='article'?'BlogPosting':slug==='contato'?'ContactPage':slug==='sobre'?'AboutPage':'WebPage';
+const extra = ({canonical,org,person}) => {
+ if(type==='service') return [{'@type':'Service',name:heading,description,url:canonical,provider:{'@id':org}}];
+ if(type==='article') return [{'@type':'BlogPosting',headline:heading,description,datePublished:publicationDate,mainEntityOfPage:canonical,author:{'@id':person},publisher:{'@id':org}}];
+ if(type==='investimento') return [{'@type':'Offer',name:'Projeto inicial de 30 dias no Pix',price:1874.36,priceCurrency:'BRL',url:canonical,seller:{'@id':org}}];
+ return [];
+};
+---
+<Site title={heading+' | Seu Progresso Local'} {heading} {description} {kind} {extra} noindex={['resultados','depoimentos'].includes(slug)}>
+ <div class="wrap inner">
+ <nav class="crumbs" aria-label="Localização na navegação"><a href={link()}>Início</a>{type==='service' && <a href={link('servicos/')}>Serviços</a>}{type==='article' && <a href={link('blog/')}>Blog</a>}<span aria-current="page">{heading}</span></nav>
+ <header class="inner-head"><h1>{heading}</h1><p class="intro">{description}</p></header>
+ {type==='page' && <div class="prose">{item[3].map(([h,p])=><section><h2>{h}</h2><p>{p}</p></section>)}
+ {['sobre','marcos-lopes'].includes(slug) && <p><a href={link(slug==='sobre'?'marcos-lopes/':'sobre/')}>{slug==='sobre'?'Conheça Marcos Lopes':'Conheça a agência'}</a></p>}
+ {slug==='resultados' && <p><a href={link('depoimentos/')}>Depoimentos e avaliações</a></p>}
+ {slug==='politica-de-privacidade' && <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei Geral de Proteção de Dados Pessoais</a></p>}
+ </div>}
+ {type==='service' && <div class="prose"><h2>Como começar</h2><p>{item[3]}</p><h2>O que acompanhar</h2><p>{item[4]}</p><p><a href={link('como-funciona/')}>Veja o projeto de 30 dias</a> e <a href={link('investimento/')}>consulte o investimento</a>.</p></div>}
+ {type==='article' && <article class="prose"><p class="byline">{item[1]} · Autoria institucional · <a href={link('marcos-lopes/')}>Responsável editorial Marcos Lopes</a>{publicationDate && <> · <time datetime={publicationDate}>{publicationDate.split("-").reverse().join("/")}</time></>}</p><h2>O que observar</h2><p>{item[4]}</p><h2>Como colocar em prática</h2><p>{item[5]}</p><h2>Referência</h2><p><a href={docs[item[6]][1]}>{docs[item[6]][0]}</a></p><a href={link('servicos/')}>Conheça os serviços de marketing local</a></article>}
+ {type==='servicos' && <div class="cards">{services.map(([id,n,p])=><a class="card" href={link('servicos/'+id+'/')}><h2>{n}</h2><p>{p}</p><span>Conhecer serviço →</span></a>)}</div>}
+ {type==='blog' && <div class="cards">{articles.map(([id,cat,n,p])=><a class="card" href={link('blog/'+id+'/')}><span class="label">{cat}</span><h2>{n}</h2><p>{p}</p></a>)}</div>}
+ {type==='perguntas-frequentes' && <div class="faq">{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>}
+ {type==='investimento' && <div class="prose"><h2>R$ 1.874,36 no Pix</h2><p>Ou 5 parcelas de R$ 431,00 no cartão, total de R$ 2.155,00. Compra única do ciclo inicial de 30 dias com uma equipe de seis estrategistas, sem fidelidade, multa ou renovação obrigatória.</p><h2>Manutenção opcional</h2><p>A partir do segundo mês, a condição informada é R$ 1.000,00 de desconto sobre o valor de referência do projeto, com bônus de panfletagem digital regional. Consulte a vigência e o escopo com Marcos.</p><p>Os resultados dependem da demanda, concorrência, preços, qualidade, atendimento e capacidade de converter contatos em clientes.</p></div>}
+ {type==='diagnostico-gratuito' && <div class="prose"><h2>O que vamos conversar</h2><p>Você e Marcos vão observar como a empresa aparece no Google, quais pesquisas fazem sentido e o que as ofertas concorrentes mostram. A conversa inclui oportunidades, informações que precisam de revisão, escopo, investimento e formas de medir a evolução.</p><p>O diagnóstico é gratuito e sem compromisso de contratação.</p><Form/></div>}
+ {type==='contato' && <div class="prose"><p><a href={wa()}>WhatsApp {phone}</a> · <a href="tel:+5511966903241">Ligar</a> · <a href={instagram}>@seuprogressolocal</a></p><Form/></div>}
+ {!['politica-de-privacidade','termos-de-uso'].includes(slug) && <aside class="inner-cta"><h2>Converse com Marcos Lopes</h2><a class="btn green" href={wa()}>Agendar diagnóstico no WhatsApp</a></aside>}
+ </div>
+</Site>
