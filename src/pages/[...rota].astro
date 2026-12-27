@@ -1,4 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import marcosServicos from '../assets/marcos-maps-verde.jpg';
+import marcosSobre from '../assets/marcos-google-verde.jpg';
+import marcosEvento from '../assets/marcos-evento.jpg';
+import marcosContato from '../assets/marcos-google-amarelo.jpg';
 import Site from '../layouts/Site.astro';
 import Form from '../components/Form.astro';
 import {pages} from '../pages-data.js';
@@ -11,7 +16,7 @@ export function getStaticPaths() {
     ...services.map(item=>({params:{rota:'servicos/'+item[0]},props:{type:'service',item}})),
     ...articles.map(item=>({params:{rota:'blog/'+item[0]},props:{type:'article',item}})),
     ...[
-      ['servicos','Serviços de marketing local','Criação, estruturação e otimização do Perfil da Empresa no Google e visibilidade orgânica.'],
+      ['servicos','Agência de Marketing Vila Mascote Zona Sul SP','Agência de Marketing Vila Mascote Zona Sul SP é Especializada em Estruturar Perfil da Empresa no Google meu Negócio há mais de 10 anos'],
       ['investimento','Investimento no projeto de 30 dias','Consulte o valor do ciclo inicial, as condições de pagamento e a manutenção opcional.'],
       ['diagnostico-gratuito','Diagnóstico Gratuito de Visibilidade Local para Empresas','Agende um bate-papo gratuito de aproximadamente 40 minutos com Marcos Lopes.'],
       ['blog','Blog de Marketing Local','Guias sobre Google Meu Negócio, SEO Local, Google Maps e visibilidade orgânica.'],
@@ -22,6 +27,13 @@ export function getStaticPaths() {
 }
 const {type,item}=Astro.props;
 const [slug, heading, description] = type==='article' ? [item[0],item[2],item[3]] : item;
+const photos = {
+  servicos: { image: marcosServicos, alt: 'Marcos Lopes com camiseta do Google Maps' },
+  sobre: { image: marcosSobre, alt: 'Marcos Lopes sorrindo e fazendo um coração com as mãos' },
+  'marcos-lopes': { image: marcosEvento, alt: 'Marcos Lopes de blazer em um evento' },
+  contato: { image: marcosContato, alt: 'Marcos Lopes sorrindo, com camiseta amarela' },
+};
+const photo = photos[slug];
 const publicationDate = process.env.BLOG_PUBLICATION_DATE;
 const kind=type==='article'?'BlogPosting':slug==='contato'?'ContactPage':slug==='sobre'?'AboutPage':'WebPage';
 const extra = ({canonical,org,person}) => {
@@ -34,7 +46,11 @@ const extra = ({canonical,org,person}) => {
 <Site title={heading+' | Seu Progresso Local'} {heading} {description} {kind} {extra} noindex={['resultados','depoimentos'].includes(slug)}>
  <div class="wrap inner">
  <nav class="crumbs" aria-label="Localização na navegação"><a href={link()}>Início</a>{type==='service' && <a href={link('servicos/')}>Serviços</a>}{type==='article' && <a href={link('blog/')}>Blog</a>}<span aria-current="page">{heading}</span></nav>
- <header class="inner-head"><h1>{heading}</h1><p class="intro">{description}</p></header>
+ <header class:list={['inner-head', { 'inner-head-with-photo': photo }]}>
+  <div><h1>{heading}</h1><p class="intro">{description}</p></div>
+  {photo && <Image class="marcos-photo" src={photo.image} alt={photo.alt} width={640}
+    widths={[320, 640]} sizes="(max-width: 720px) calc(100vw - 40px), 360px" format="webp" />}
+ </header>
  {type==='page' && <div class="prose">{item[3].map(([h,p])=><section><h2>{h}</h2><p>{p}</p></section>)}
  {['sobre','marcos-lopes'].includes(slug) && <p><a href={link(slug==='sobre'?'marcos-lopes/':'sobre/')}>{slug==='sobre'?'Conheça Marcos Lopes':'Conheça a agência'}</a></p>}
  {slug==='resultados' && <p><a href={link('depoimentos/')}>Depoimentos e avaliações</a></p>}

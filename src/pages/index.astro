@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import marcosHero from '../assets/marcos-maps-azul.jpg';
 import Site from '../layouts/Site.astro';
 import {link,wa,services} from '../data.js';
 import {articles} from '../articles.js';
@@ -13,7 +15,9 @@ const cards=[1,2,6].map(i=>services[i]);
   <p class="intro">Ajudamos negócios locais a serem encontrados no Google. Criamos e otimizamos seu Perfil da Empresa, o antigo Google Meu Negócio, para facilitar contatos de clientes da sua região.</p>
   <p class="slogan">Enquanto você procura novos clientes, existem clientes procurando pelo que você oferece. Eu ajudo sua empresa a ser encontrada!</p>
   <div class="actions"><a class="btn green" href={wa()}>Agendar diagnóstico pelo WhatsApp</a><a href="#teste">Faça o teste no Google</a></div></div>
-  <div class="map-art"><span class="road road-a"></span><span class="road road-b"></span><span class="road road-c"></span><div class="map-note"><span class="map-pin" aria-hidden="true"></span><span>Vila Mascote<small>Zona Sul de São Paulo</small></span></div></div>
+  <Image class="marcos-photo" src={marcosHero} alt="Marcos Lopes, estrategista em Progresso Local"
+    width={960} widths={[480, 720, 960]} sizes="(max-width: 640px) calc(100vw - 40px), 46vw"
+    format="webp" loading="eager" fetchpriority="high" />
  </div></section>
  <section class="wrap section"><p class="label">A BUSCA JÁ ACONTECE</p><h2>Quem procura seu serviço consegue encontrar você?</h2><p class="intro">Seu futuro cliente talvez já tenha decidido contratar. Agora ele está comparando opções. Um perfil com informações claras facilita o próximo passo, seja ligar, mandar mensagem, pedir uma rota ou solicitar um orçamento.</p></section>
  <section class="band" id="teste"><div class="wrap section"><h2>Seus futuros clientes conseguem encontrar sua empresa?</h2><ol class="steps"><li>Abra o Google no celular.</li><li>Pesquise seu produto ou serviço com o nome do bairro, sem digitar sua marca.</li><li>Observe quem aparece e veja se sua empresa está entre as opções.</li></ol><p>Os resultados variam conforme localização, dispositivo e contexto. Enquanto você procura novos clientes, existem clientes procurando pelo que você oferece.</p><a class="btn" href={link('diagnostico-gratuito/')}>Descubra como melhorar sua visibilidade local</a></div></section>
