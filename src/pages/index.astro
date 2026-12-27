@@ -1,0 +1,28 @@
+---
+import Site from '../layouts/Site.astro';
+import {link,wa,services} from '../data.js';
+import {articles} from '../articles.js';
+import {faq} from '../faq.js';
+const heading='Agência de Marketing na Vila Mascote, Zona Sul de SP';
+const description='Agência de Marketing na Vila Mascote, Zona Sul de SP, especializada em Google Meu Negócio, SEO Local e visibilidade orgânica. Agende seu diagnóstico.';
+const cards=[1,2,6].map(i=>services[i]);
+---
+<Site title="Agência de Marketing Vila Mascote SP | Seu Progresso Local" {heading} {description}>
+ <section class="hero"><div class="wrap hero-grid">
+  <div><h1>{heading}</h1>
+  <p class="intro">Ajudamos negócios locais a serem encontrados no Google. Criamos e otimizamos seu Perfil da Empresa, o antigo Google Meu Negócio, para facilitar contatos de clientes da sua região.</p>
+  <p class="slogan">Enquanto você procura novos clientes, existem clientes procurando pelo que você oferece. Eu ajudo sua empresa a ser encontrada!</p>
+  <div class="actions"><a class="btn green" href={wa()}>Agendar diagnóstico pelo WhatsApp</a><a href="#teste">Faça o teste no Google</a></div></div>
+  <div class="map-art"><span class="road road-a"></span><span class="road road-b"></span><span class="road road-c"></span><div class="map-note"><span class="map-pin" aria-hidden="true"></span><span>Vila Mascote<small>Zona Sul de São Paulo</small></span></div></div>
+ </div></section>
+ <section class="wrap section"><p class="label">A BUSCA JÁ ACONTECE</p><h2>Quem procura seu serviço consegue encontrar você?</h2><p class="intro">Seu futuro cliente talvez já tenha decidido contratar. Agora ele está comparando opções. Um perfil com informações claras facilita o próximo passo, seja ligar, mandar mensagem, pedir uma rota ou solicitar um orçamento.</p></section>
+ <section class="band" id="teste"><div class="wrap section"><h2>Seus futuros clientes conseguem encontrar sua empresa?</h2><ol class="steps"><li>Abra o Google no celular.</li><li>Pesquise seu produto ou serviço com o nome do bairro, sem digitar sua marca.</li><li>Observe quem aparece e veja se sua empresa está entre as opções.</li></ol><p>Os resultados variam conforme localização, dispositivo e contexto. Enquanto você procura novos clientes, existem clientes procurando pelo que você oferece.</p><a class="btn" href={link('diagnostico-gratuito/')}>Descubra como melhorar sua visibilidade local</a></div></section>
+ <section class="wrap section"><p class="label">QUEM FAZ O TRABALHO</p><h2>Marcos Lopes e uma equipe de seis estrategistas</h2><p class="intro">Mais de 10 anos de experiência profissional, com foco em negócios que querem fortalecer sua presença local e depender menos de indicações e anúncios.</p><a href={link('sobre/')}>Conheça o Seu Progresso Local →</a></section>
+ <section class="wrap section"><h2>Serviços para sua empresa ser encontrada</h2><div class="cards">{cards.map(([slug,n,d])=><a class="card" href={link('servicos/'+slug+'/')}><h3>{n}</h3><p>{d}</p><span>Conhecer serviço →</span></a>)}</div><p><a href={link('servicos/')}>Ver os 16 serviços e etapas</a></p></section>
+ <section class="band"><div class="wrap section"><h2>Um projeto de 30 dias</h2><ol class="steps"><li><strong>Diagnóstico</strong><br/>Pesquisa de termos, situação do perfil e concorrentes.</li><li><strong>Estruturação</strong><br/>Revisão dos dados, serviços, fotos e conteúdo conforme o escopo.</li><li><strong>Acompanhamento</strong><br/>Comparação dos indicadores disponíveis e próximos passos.</li></ol><a href={link('como-funciona/')}>Entenda como funciona →</a></div></section>
+ <section class="wrap section"><h2>Para quem atende clientes na região</h2><p class="intro">Comércios, clínicas, salões, empresas de delivery, profissionais liberais e prestadores de serviços. A equipe avalia a operação e a elegibilidade do perfil no diagnóstico.</p><div class="actions"><a href={link('segmentos/')}>Ver segmentos atendidos</a><a href={link('resultados/')}>Como acompanhamos resultados</a></div></section>
+ <section class="wrap section"><div class="offer"><div><p class="label">PROJETO INICIAL · 30 DIAS</p><h2>R$ 1.874,36 no Pix</h2><p>Ou 5× de R$ 431,00 no cartão, total de R$ 2.155,00.</p><p>Pagamento único pelo projeto, sem fidelidade ou renovação obrigatória. A manutenção a partir do segundo mês é opcional.</p></div><a class="btn" href={link('investimento/')}>Ver condições do projeto</a></div></section>
+ <section class="wrap section"><h2>Perguntas frequentes</h2><div class="faq">{[faq[5],faq[9],faq[11],faq[24]].map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div><p><a href={link('perguntas-frequentes/')}>Veja todas as perguntas →</a></p></section>
+ <section class="wrap section"><h2>Guias para negócios locais</h2><div class="cards">{articles.slice(0,3).map(([id,cat,n,d])=><a class="card" href={link('blog/'+id+'/')}><span class="label">{cat}</span><h3>{n}</h3><p>{d}</p></a>)}</div></section>
+ <section class="band"><div class="wrap section"><h2>Vila Mascote e Zona Sul de São Paulo</h2><p>Na conversa inicial, informe seu bairro e onde seus clientes são atendidos.</p><div class="actions"><a class="btn green" href={wa()}>Agendar diagnóstico gratuito</a><a href={link('areas-de-atendimento/')}>Consultar regiões</a></div></div></section>
+</Site>

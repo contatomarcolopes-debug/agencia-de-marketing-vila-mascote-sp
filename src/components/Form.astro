@@ -1,0 +1,23 @@
+---
+import {link, wa} from '../data.js';
+---
+<form class="contact-form" data-contact>
+ <label>Seu nome<input name="Nome" autocomplete="name" required maxlength="80"/></label>
+ <label>Empresa<input name="Empresa" autocomplete="organization" required maxlength="100"/></label>
+ <label>Segmento<input name="Segmento" required maxlength="80"/></label>
+ <label>Bairro ou região<input name="Região" required maxlength="80"/></label>
+ <label>Seu WhatsApp<input name="WhatsApp" type="tel" autocomplete="tel" required maxlength="25"/></label>
+ <label class="full">Principal dificuldade<textarea name="Dificuldade" required maxlength="500" rows="3"></textarea></label>
+ <p class="full">O formulário monta uma mensagem. Você revisa e confirma o envio no WhatsApp. <a href={link('politica-de-privacidade/')}>Política de Privacidade</a></p>
+ <button class="btn green full">Abrir mensagem no WhatsApp</button>
+ <noscript><a href={wa()}>Fale diretamente pelo WhatsApp</a></noscript>
+</form>
+<script>
+document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = Array.from(new FormData(form), ([label, value]) => label + ': ' + value);
+    window.location.assign('https://wa.me/5511966903241?text=' + encodeURIComponent(['Olá, Marcos! Quero conversar sobre a visibilidade da minha empresa.', ...fields].join('\n')));
+  });
+});
+</script>
