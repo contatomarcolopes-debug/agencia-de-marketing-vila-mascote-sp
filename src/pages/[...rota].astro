@@ -4,6 +4,7 @@ import marcosServicos from '../assets/marcos-maps-verde.jpg';
 import marcosSobre from '../assets/marcos-google-verde.jpg';
 import marcosEvento from '../assets/marcos-evento.jpg';
 import marcosContato from '../assets/marcos-google-amarelo.jpg';
+import marcosDiagnostico from '../assets/marcos-maps-cinza.jpg';
 import Site from '../layouts/Site.astro';
 import Form from '../components/Form.astro';
 import {pages} from '../pages-data.js';
@@ -28,6 +29,7 @@ export function getStaticPaths() {
 const {type,item}=Astro.props;
 const [slug, heading, description] = type==='article' ? [item[0],item[2],item[3]] : item;
 const photos = {
+  'diagnostico-gratuito': { image: marcosDiagnostico, alt: 'Marcos Lopes sorrindo com camiseta cinza do Google Maps' },
   servicos: { image: marcosServicos, alt: 'Marcos Lopes com camiseta do Google Maps' },
   sobre: { image: marcosSobre, alt: 'Marcos Lopes sorrindo e fazendo um coração com as mãos' },
   'marcos-lopes': { image: marcosEvento, alt: 'Marcos Lopes de blazer em um evento' },
